@@ -448,6 +448,14 @@
     margin-bottom: calc(var(--spacing) * 20);
   }
 
+  .block {
+    display: block;
+  }
+
+  .contents {
+    display: contents;
+  }
+
   .flex {
     display: flex;
   }

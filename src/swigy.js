@@ -1,10 +1,9 @@
  import React from "react";
  import ReactDOM from "react-dom/client";
-  import Home from "./components/Home";
- import Restaurent from "./components/Restaurent";
-import { BrowserRouter, Route, Routes } from "react-router";
+import Home from "./components/Home";
+import Restaurent from "./components/Restaurent";
 import RestaurentMenu from "./components/RestaurentMenu";
-
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 
  function Swigy() {

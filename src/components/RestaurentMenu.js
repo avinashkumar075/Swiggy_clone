@@ -1,34 +1,25 @@
  import { useEffect, useState } from "react";
-import {useparams} from "react-router";  
- 
- 
- export default function RestaurentMenu(){
-    let {id} = useparams();
-    console.log(id);
+import { useParams } from "react-router-dom";
 
-        const [RestData, setRestData] = useState(null);
+export default function RestaurentMenu() {
+  const { id } = useParams();
+  const [restData, setRestData] = useState(null);
 
-    useffect(()=>{
+  useEffect(() => {
+    async function fetchData() {
+      const proxyServer = "https://cors-anywhere.herokuapp.com/";
+      const swiggyAPI = `https://www.swiggy.com/mapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true&lat=28.7040592&lng=77.10249019999999&restaurantId=${id}`;
+      const response = await fetch(proxyServer + swiggyAPI);
+      const data = await response.json();
+      setRestData(data);
+    }
 
-        async function fetchdata(){
+    if (id) {
+      fetchData();
+    }
+  }, [id]);
 
-            const proxyserver = "https://cors-anywhere.herokuapp.com/";
-            const swiggyAPI = `https://www.swiggy.com/mapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true&lat=28.7040592&lng=77.10249019999999&restaurantId=${id}`;
-            const response = await fetch(proxyserver + swiggyAPI);
-            const data = await response.json();
-            setRestData(data);
-        }
+  console.log(id, restData);
 
-
-        fetchData ();
-    },[])
-
-    console.log(RestData);
-    return(
-        <h1></h1>
-
-    )
-
-
-
- }
+  return <h1>Restaurant Menu</h1>;
+}
